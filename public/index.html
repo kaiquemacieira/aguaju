@@ -3,71 +3,172 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ÁguAju | Faltou água em Aracaju?</title>
-<meta name="description" content="Mapa feito pelos moradores para registrar falta de água e cortes em Aracaju.">
+<meta name="theme-color" content="#013E7F">
+<title>ÁguAju | Faltou água em Aracaju? Nos avise</title>
+<meta name="description" content="Plataforma dos moradores de Aracaju para registrar falta de água e cortes. Projeto de extensão da Unopar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
-<main class="wrap">
-  <header class="topo rise">
-    <span class="logo">ÁguAju</span>
-    <span class="selo">projeto de extensão, Unopar</span>
-  </header>
-
-  <section class="hero">
-    <div class="rise d1">
-      <h1>Faltou água<br>aí também?</h1>
-      <p class="lead">Registre em dois toques. Se os vizinhos confirmarem, o problema deixa de ser só seu e vira dado que dá para cobrar.</p>
-    </div>
-    <div class="glass acoes rise d2">
-      <button class="btn agua" data-kind="falta"><b>Faltou água</b><small>a torneira secou ou a pressão sumiu</small></button>
-      <button class="btn corte" data-kind="corte"><b>Houve corte</b><small>a água foi cortada e quero entender por quê</small></button>
-    </div>
-  </section>
-
-  <section class="stats rise d3">
-    <div class="glass stat"><span id="s-ativas">0</span><label>casos em aberto</label></div>
-    <div class="glass stat"><span id="s-conf">0</span><label>confirmações dos vizinhos</label></div>
-    <div class="glass stat"><span id="s-media">0 h</span><label>tempo médio sem água</label></div>
-  </section>
-
-  <section class="glass mapa rise d4"><div id="map"></div></section>
-
-  <footer class="rodape rise d4">
-    Não pedimos nome nem endereço, e a localização é arredondada. O ÁguAju não é um canal oficial. Para registrar protocolo, use a mensagem pronta nos canais da concessionária e da AGRESE.
-  </footer>
-</main>
-
-<div class="modal" id="modal" hidden>
-  <div class="glass folha">
-    <button class="fechar" id="fechar" aria-label="Fechar">×</button>
-    <h2 id="m-titulo"></h2>
-    <p class="dica" id="m-dica"></p>
-    <div id="m-mapa-aviso" class="aviso"></div>
-    <label>Bairro (opcional)<input id="f-bairro" maxlength="60" placeholder="Ex.: Santa Maria"></label>
-    <label>Desde quando?<input id="f-inicio" type="datetime-local"></label>
-    <label id="l-motivo">Motivo do corte
-      <select id="f-motivo">
-        <option value="atraso">Conta em atraso</option>
-        <option value="manutencao">Manutenção ou obra</option>
-        <option value="racionamento">Racionamento</option>
-        <option value="nao-sei">Não sei o motivo</option>
-      </select>
-    </label>
-    <div id="info-corte" class="info"></div>
-    <label class="check" id="l-apoio"><input type="checkbox" id="f-apoio"> Quero que a instituição parceira saiba que minha família está sem água em casa</label>
-    <p class="erro" id="m-erro"></p>
-    <button class="btn enviar" id="enviar">Registrar</button>
+<!-- Barra de utilidades no topo, no estilo de portal institucional -->
+<div class="util">
+  <div class="cont">
+    <span>Projeto de extensão universitária</span>
+    <nav>
+      <a href="https://digiigua.igua.com.br/reportar-falta-de-agua" target="_blank" rel="noopener">Canal oficial da Iguá</a>
+      <a href="#canais">Canais e direitos</a>
+      <a href="#contato">Fale com a gente</a>
+    </nav>
   </div>
 </div>
-<div class="toast" id="toast"></div>
 
+<!-- Cabeçalho com marca e menu -->
+<header class="topo" id="topo">
+  <div class="cont">
+    <a href="#topo" class="marca"><span class="gota-mini"></span>ÁguAju</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menu">Menu</button>
+    <nav id="menu">
+      <a href="#como">Como funciona</a>
+      <a href="#registrar">Registrar</a>
+      <a href="#canais">Canais e direitos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Banner principal: dois slides com o mascote Gota, trocando sozinhos -->
+<section class="hero">
+  <div class="cont hero-grid">
+    <div class="slides">
+      <article class="slide on">
+        <p class="etiqueta">Faltou água?</p>
+        <h1>Nos avise. Seus vizinhos confirmam e o problema ganha voz.</h1>
+        <p>Marque o local no mapa e diga desde quando está sem água. Com várias confirmações, geramos a mensagem pronta para a concessionária.</p>
+        <a class="btn claro" href="#registrar" data-aba="falta">Avisar falta de água</a>
+      </article>
+      <article class="slide">
+        <p class="etiqueta">Houve corte?</p>
+        <h1>Nos conte o que aconteceu. Você não precisa enfrentar isso sozinho.</h1>
+        <p>Explicamos o motivo mais comum, como pedir a Tarifa Social e onde buscar ajuda, e você pode pedir apoio à instituição parceira.</p>
+        <a class="btn claro" href="#registrar" data-aba="corte">Contar sobre o corte</a>
+      </article>
+      <div class="pontos" id="pontos"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button></div>
+    </div>
+
+    <!-- Mascote Gota em SVG (desenhado no código, sem imagem externa) -->
+    <div class="mascote">
+      <div class="balao" id="balao">Faltou água? Fala comigo!</div>
+      <svg viewBox="0 0 140 170" class="gota" role="img" aria-label="Gota, mascote do ÁguAju">
+        <path d="M70 8C70 8 22 66 22 104a48 48 0 0 0 96 0C118 66 70 8 70 8Z" fill="#2E9BE6" stroke="#fff" stroke-width="6"/>
+        <path d="M44 100c0-16 8-30 16-42" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/>
+        <circle cx="54" cy="108" r="6.5" fill="#013E7F"/><circle cx="86" cy="108" r="6.5" fill="#013E7F"/>
+        <circle cx="56" cy="106" r="2" fill="#fff"/><circle cx="88" cy="106" r="2" fill="#fff"/>
+        <path d="M58 124q12 12 24 0" stroke="#013E7F" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="44" cy="122" rx="7" ry="4.5" fill="#fff" opacity=".35"/><ellipse cx="96" cy="122" rx="7" ry="4.5" fill="#fff" opacity=".35"/>
+      </svg>
+    </div>
+  </div>
+  <!-- Onda animada na base do banner -->
+  <div class="onda"><svg viewBox="0 0 2400 80" preserveAspectRatio="none"><path d="M0 40c150 40 300 40 450 0s300-40 450 0 300 40 450 0 300-40 450 0 300 40 450 0 300-40 450 0V80H0Z" fill="#fff"/></svg></div>
+</section>
+
+<!-- Números ao vivo -->
+<section class="numeros">
+  <div class="cont grade3">
+    <div><b id="s-ativas">0</b><span>casos em aberto</span></div>
+    <div><b id="s-conf">0</b><span>confirmações dos vizinhos</span></div>
+    <div><b id="s-media">0 h</b><span>tempo médio sem água</span></div>
+  </div>
+</section>
+
+<section class="bloco" id="como">
+  <div class="cont">
+    <h2>Como funciona</h2>
+    <div class="grade3 passos">
+      <div class="card"><span class="n">1</span><h3>Marque o local</h3><p>Toque no mapa ou use sua localização. Não pedimos nome nem endereço, e o ponto é arredondado.</p></div>
+      <div class="card"><span class="n">2</span><h3>Vizinhos confirmam</h3><p>Quem está na mesma situação toca em "Também estou sem água". Quando a água volta, o caso é encerrado.</p></div>
+      <div class="card"><span class="n">3</span><h3>Leve aos canais certos</h3><p>Com 3 confirmações, copiamos uma mensagem pronta para pedir providências e protocolo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Registro: formulário ao lado do mapa (sem janela por cima, para o mapa receber o clique) -->
+<section class="bloco cinza" id="registrar">
+  <div class="cont">
+    <h2>Registrar uma ocorrência</h2>
+    <div class="reg-grid">
+      <div class="form card">
+        <div class="abas" id="abas">
+          <button class="on" data-aba="falta">Faltou água</button>
+          <button data-aba="corte">Houve corte</button>
+        </div>
+        <p class="dica" id="dica">1. Clique no mapa para marcar o local aproximado.</p>
+        <p class="ponto" id="ponto">Nenhum ponto marcado. <a href="#" id="geo">Usar minha localização</a></p>
+        <label>Bairro (opcional)<input id="f-bairro" maxlength="60" placeholder="Ex.: Santa Maria"></label>
+        <label>Desde quando?<input id="f-inicio" type="datetime-local"></label>
+        <label id="l-motivo" hidden>Motivo do corte
+          <select id="f-motivo">
+            <option value="atraso">Conta em atraso</option>
+            <option value="manutencao">Manutenção ou obra</option>
+            <option value="racionamento">Racionamento</option>
+            <option value="nao-sei">Não sei o motivo</option>
+          </select>
+        </label>
+        <div id="info-corte" class="info" hidden></div>
+        <label class="check" id="l-apoio" hidden><input type="checkbox" id="f-apoio"> Quero que a instituição parceira saiba que minha família está sem água em casa</label>
+        <p class="erro" id="m-erro"></p>
+        <button class="btn azul" id="enviar">Registrar ocorrência</button>
+        <a class="oficial" href="https://digiigua.igua.com.br/reportar-falta-de-agua" target="_blank" rel="noopener">Registre também no canal oficial da Iguá</a>
+      </div>
+      <div class="mapa card"><div id="map"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco" id="canais">
+  <div class="cont">
+    <h2>Canais e direitos</h2>
+    <div class="grade3">
+      <div class="card"><h3>Iguá Sergipe</h3><p>Concessionária do abastecimento. Informe a falta de água no canal oficial ou pelo telefone da sua fatura e anote o protocolo.</p></div>
+      <div class="card"><h3>AGRESE</h3><p>Agência reguladora estadual. Recebe reclamações quando a concessionária não resolve: 0800 079 1520.</p></div>
+      <div class="card"><h3>Tarifa Social</h3><p>Desconto para famílias de baixa renda. Procure o CRAS do seu bairro para o Cadastro Único e peça a inclusão.</p></div>
+      <div class="card"><h3>Procon-SE</h3><p>Ajuda em cobranças indevidas e cortes sem aviso.</p></div>
+      <div class="card"><h3>Defensoria Pública</h3><p>Orientação jurídica gratuita para quem ficou sem água por corte indevido.</p></div>
+      <div class="card"><h3>CRAS</h3><p>Atendimento social do seu bairro, com orientação sobre benefícios e apoio às famílias.</p></div>
+    </div>
+    <p class="nota">Os telefones podem mudar. Confirme sempre na sua fatura ou nos sites oficiais.</p>
+  </div>
+</section>
+
+<footer class="rodape" id="contato">
+  <div class="cont rod-grid">
+    <div>
+      <h3>Contate-nos</h3>
+      <form id="form-contato">
+        <input name="name" placeholder="Seu nome" required>
+        <input name="email" type="email" placeholder="Seu e-mail" required>
+        <textarea name="message" rows="4" placeholder="Sua mensagem" required></textarea>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <button class="btn claro" type="submit">Enviar mensagem</button>
+        <p id="c-status" class="status"></p>
+      </form>
+    </div>
+    <div class="inst">
+      <!-- Para usar o símbolo oficial, salve o arquivo em public/img/unopar.png -->
+      <img src="img/unopar.png" alt="Unopar" class="unopar-img" onerror="this.style.display='none';document.getElementById('unopar-txt').hidden=false">
+      <div id="unopar-txt" hidden><b class="unopar">UNOPAR</b></div>
+      <p>Universidade Norte do Paraná<br>Sistemas de Informação, Projeto de Extensão I</p>
+      <p class="peq">Aluno: Kaique Luan Macieira Varjão<br>O ÁguAju não é um canal oficial da concessionária nem do governo.</p>
+    </div>
+  </div>
+  <div class="cont copy">ÁguAju, Aracaju, Sergipe, 2026</div>
+</footer>
+
+<div class="toast" id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="app.js"></script>
 </body>
