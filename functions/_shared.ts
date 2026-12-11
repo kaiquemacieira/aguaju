@@ -19,8 +19,12 @@ export async function hashIp(request: Request): Promise<string> {
 // Chamada à API REST do Supabase (PostgREST) usando a chave secreta, só no servidor
 export function sb(env: Env, path: string, init: RequestInit = {}) {
   const key = env.SUPABASE_SERVICE_KEY;
-  const headers: Record<string, string> = { apikey: key, 'content-type': 'application/json' };
-  if (!key.startsWith('sb_')) headers.Authorization = `Bearer ${key}`; // chaves antigas (JWT) também vão em Authorization
+  // Sempre envia apikey + Authorization (funciona com JWT antigo e chaves sb_secret_ novas)
+  const headers: Record<string, string> = {
+    apikey: key,
+    Authorization: `Bearer ${key}`,
+    'content-type': 'application/json'
+  };
   return fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, { ...init, headers: { ...headers, ...(init.headers as any) } });
 }
 

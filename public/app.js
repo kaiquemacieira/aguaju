@@ -437,7 +437,7 @@ $('form-contato').addEventListener('submit', async e => {
       })
     });
     const j = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(j.error || 'Não foi possível enviar agora.');
+    if (!res.ok) throw new Error((j.error || 'Não foi possível enviar agora.') + (j.detalhe ? ' (' + String(j.detalhe).slice(0, 120) + ')' : ''));
     st.style.color = '#2e9e5b';
     st.textContent = 'Mensagem enviada. Obrigado! Responderemos em breve.';
     e.target.reset();
