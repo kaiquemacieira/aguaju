@@ -102,7 +102,7 @@ label.check{display:flex;gap:9px;font-weight:400}.check input{width:auto;margin-
 .unopar{font-size:2rem;letter-spacing:.08em;color:#fff}.unopar-img{max-height:56px;margin-bottom:10px}
 .inst p{margin-top:8px}.peq{font-size:.8rem;opacity:.8}
 .copy{margin-top:34px;padding:16px 20px;border-top:1px solid rgba(255,255,255,.15);font-size:.8rem;opacity:.8}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);opacity:0;background:var(--azul);color:#fff;padding:12px 20px;border-radius:8px;z-index:30;transition:.35s}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);opacity:0;background:var(--azul);color:#fff;padding:12px 20px;border-radius:8px;z-index:10001;transition:.35s}
 .toast.on{transform:translate(-50%,0);opacity:1}
 
 /* Entrada suave dos blocos ao rolar */
@@ -135,10 +135,25 @@ label.check{display:flex;gap:9px;font-weight:400}.check input{width:auto;margin-
 /* Área vermelha (círculo no mapa) */
 .area-falta{fill:#c62828;fill-opacity:.22;stroke:#c62828;stroke-width:2;stroke-opacity:.85}
 
-/* Modal de login */
-.modal{position:fixed;inset:0;background:rgba(1,43,88,.55);z-index:100;display:grid;place-items:center;padding:20px}
-.modal[hidden]{display:none}
-.modal-box{background:#fff;border-radius:12px;padding:28px 24px;max-width:400px;width:100%;position:relative;box-shadow:0 20px 40px rgba(0,0,0,.25);display:grid;gap:12px}
+/* Modal de login — z-index acima do Leaflet (mapas usam ~400–1000) */
+.modal{
+  position:fixed;inset:0;
+  background:rgba(1,43,88,.6);
+  z-index:10000;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.modal[hidden]{display:none!important}
+.modal-box{
+  background:#fff;border-radius:12px;padding:28px 24px;max-width:400px;width:100%;
+  position:relative;z-index:10001;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+  display:grid;gap:12px;
+  margin:auto;
+}
+body.modal-aberto{overflow:hidden}
 .modal-box h3{color:var(--azul);margin:0}
 .modal-x{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.6rem;cursor:pointer;color:var(--suave);line-height:1}
 .dica-modal{font-size:.9rem;color:var(--suave);margin:0}

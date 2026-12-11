@@ -100,18 +100,29 @@ function updateAuthUI() {
   $('admin').hidden = !session.isAdmin;
 }
 
-$('btn-login').addEventListener('click', e => {
-  e.preventDefault();
+function openLoginModal() {
   $('login-erro').textContent = '';
   $('login-email').value = session.email || '';
   $('modal-login').hidden = false;
-  $('login-email').focus();
+  document.body.classList.add('modal-aberto');
+  setTimeout(() => $('login-email').focus(), 50);
+}
+function closeLoginModal() {
+  $('modal-login').hidden = true;
+  document.body.classList.remove('modal-aberto');
+}
+$('btn-login').addEventListener('click', e => {
+  e.preventDefault();
+  openLoginModal();
 });
 document.querySelectorAll('[data-close]').forEach(el => {
-  el.addEventListener('click', () => { $(el.dataset.close).hidden = true; });
+  el.addEventListener('click', () => {
+    if (el.dataset.close === 'modal-login') closeLoginModal();
+    else $(el.dataset.close).hidden = true;
+  });
 });
 $('modal-login').addEventListener('click', e => {
-  if (e.target === $('modal-login')) $('modal-login').hidden = true;
+  if (e.target === $('modal-login')) closeLoginModal();
 });
 
 $('login-enviar').onclick = async () => {
@@ -135,7 +146,7 @@ $('login-enviar').onclick = async () => {
     session = { email: j.email, isAdmin: !!j.isAdmin, token: j.token };
     localStorage.setItem(TOKEN_KEY, j.token);
     localStorage.setItem(EMAIL_KEY, j.email);
-    $('modal-login').hidden = true;
+    closeLoginModal();
     updateAuthUI();
     toast(j.isAdmin ? 'Bem-vindo, administrador.' : 'Login realizado.');
     if (j.isAdmin) loadPending();
@@ -335,7 +346,7 @@ $('enviar').onclick = async () => {
   // Se não estiver logado, pede login para vincular o e-mail (verificação)
   if (!session.email) {
     erro.textContent = 'Entre com seu e-mail antes de registrar (botão Entrar no menu). Isso ajuda na verificação.';
-    $('modal-login').hidden = false;
+    openLoginModal();
     return;
   }
 
