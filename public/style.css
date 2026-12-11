@@ -99,7 +99,8 @@ label.check{display:flex;gap:9px;font-weight:400}.check input{width:auto;margin-
 #form-contato input,#form-contato textarea{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
 #form-contato ::placeholder{color:#9db6d1}
 .status{font-size:.85rem;min-height:1em}
-.unopar{font-size:2rem;letter-spacing:.08em;color:#fff}.unopar-img{display:block;height:56px;width:auto;max-width:220px;margin-bottom:12px;object-fit:contain}
+.unopar{font-size:2rem;letter-spacing:.08em;color:#fff}
+.unopar-img{display:block;height:56px;width:auto;max-width:220px;margin-bottom:12px;object-fit:contain}
 .inst p{margin-top:8px}.peq{font-size:.8rem;opacity:.8}
 .copy{margin-top:34px;padding:16px 20px;border-top:1px solid rgba(255,255,255,.15);font-size:.8rem;opacity:.8}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);opacity:0;background:var(--azul);color:#fff;padding:12px 20px;border-radius:8px;z-index:10001;transition:.35s}
@@ -173,3 +174,6 @@ body.modal-aberto{overflow:hidden}
 @media(max-width:720px){
   .user-chip{margin-left:0;margin-top:8px}
 }
+
+.inst a.gh{color:#9fd0f7;text-decoration:underline;font-weight:600}
+.inst a.gh:hover{color:#fff}

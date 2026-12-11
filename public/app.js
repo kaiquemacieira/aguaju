@@ -416,46 +416,36 @@ $('form-contato').addEventListener('submit', async e => {
   const btn = e.target.querySelector('button[type="submit"]');
   st.textContent = 'Enviando...';
   st.style.color = '';
-  if (btn) { btn.disabled = true; }
+  if (btn) btn.disabled = true;
   const data = Object.fromEntries(new FormData(e.target));
-  // honeypot: se preenchido, ignora (bot)
   if (data._honey) {
+    st.style.color = '#2e9e5b';
     st.textContent = 'Mensagem enviada. Obrigado!';
     e.target.reset();
     if (btn) btn.disabled = false;
     return;
   }
   try {
-    const res = await fetch('https://formsubmit.co/ajax/kaaiqq@gmail.com', {
+    const res = await fetch('/api/contact', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
+      headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         name: data.name || '',
         email: data.email || '',
         message: data.message || '',
-        _subject: 'Contato pelo ÁguAju',
-        _template: 'table',
-        _captcha: 'false',
-        _replyto: data.email || ''
+        _honey: data._honey || ''
       })
     });
     const j = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      // FormSubmit costuma exigir confirmação do e-mail na 1ª vez
-      if (res.status === 403 || (j && /activate|confirm|blacklist/i.test(JSON.stringify(j)))) {
-        throw new Error('Confirme o e-mail kaaiqq@gmail.com na mensagem que o FormSubmit envia (só na 1ª vez). Depois tente de novo.');
-      }
-      throw new Error(j.message || j.error || 'Falha no envio.');
-    }
+    if (!res.ok) throw new Error(j.error || 'Não foi possível enviar agora.');
     st.style.color = '#2e9e5b';
-    st.textContent = 'Mensagem enviada. Obrigado!';
+    st.textContent = 'Mensagem enviada. Obrigado! Responderemos em breve.';
     e.target.reset();
   } catch (err) {
     st.style.color = '#c62828';
-    st.textContent = (err && err.message) ? err.message : 'Não foi possível enviar agora. Escreva para kaaiqq@gmail.com.';
+    st.textContent = (err && err.message)
+      ? err.message + ' Você também pode escrever para kaaiqq@gmail.com.'
+      : 'Não foi possível enviar agora. Escreva para kaaiqq@gmail.com.';
   } finally {
     if (btn) btn.disabled = false;
   }

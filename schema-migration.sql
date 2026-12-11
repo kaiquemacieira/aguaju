@@ -26,3 +26,15 @@ on conflict (email) do update set is_admin = true;
 
 -- Opcional: aprovar registros antigos que já estavam públicos
 -- update reports set status = 'approved' where status = 'pending' and resolved_at is null;
+
+-- Mensagens do formulário Contate-nos (substitui dependência do FormSubmit)
+create table if not exists contact_messages (
+  id bigint generated always as identity primary key,
+  name text not null,
+  email text not null,
+  message text not null,
+  created_at timestamptz not null default now(),
+  read_at timestamptz
+);
+alter table contact_messages enable row level security;
+create index if not exists contact_messages_created_idx on contact_messages (created_at desc);

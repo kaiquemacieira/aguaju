@@ -57,3 +57,16 @@ revoke execute on function confirm_report(bigint, text) from public, anon, authe
 -- Se a tabela reports já existia sem as colunas novas, rode também:
 -- alter table reports add column if not exists status text not null default 'pending';
 -- alter table reports add column if not exists reporter_email text;
+
+
+-- Mensagens do formulário Contate-nos
+create table if not exists contact_messages (
+  id bigint generated always as identity primary key,
+  name text not null,
+  email text not null,
+  message text not null,
+  created_at timestamptz not null default now(),
+  read_at timestamptz
+);
+alter table contact_messages enable row level security;
+create index if not exists contact_messages_created_idx on contact_messages (created_at desc);
