@@ -1,19 +1,38 @@
-CREATE TABLE IF NOT EXISTS reports (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  kind TEXT NOT NULL CHECK (kind IN ('falta','corte')),
-  reason TEXT,
-  lat REAL NOT NULL,
-  lng REAL NOT NULL,
-  bairro TEXT,
-  started_at TEXT NOT NULL,
-  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  resolved_at TEXT,
-  confirmations INTEGER NOT NULL DEFAULT 1,
-  support INTEGER NOT NULL DEFAULT 0,
-  ip_hash TEXT
+-- Rode no Supabase: SQL Editor > New query > cole tudo > Run
+
+create table if not exists reports (
+  id bigint generated always as identity primary key,
+  kind text not null check (kind in ('falta','corte')),
+  reason text,
+  lat double precision not null,
+  lng double precision not null,
+  bairro text,
+  started_at timestamptz not null,
+  created_at timestamptz not null default now(),
+  resolved_at timestamptz,
+  confirmations integer not null default 1,
+  support boolean not null default false,
+  ip_hash text
 );
-CREATE TABLE IF NOT EXISTS votes (
-  report_id INTEGER NOT NULL,
-  ip_hash TEXT NOT NULL,
-  PRIMARY KEY (report_id, ip_hash)
+create index if not exists reports_ip_created_idx on reports (ip_hash, created_at);
+
+create table if not exists votes (
+  report_id bigint not null references reports(id) on delete cascade,
+  ip_hash text not null,
+  primary key (report_id, ip_hash)
 );
+
+-- Segurança: tabelas fechadas para o público. Só a chave secreta (usada nas Functions do Cloudflare) acessa.
+alter table reports enable row level security;
+alter table votes enable row level security;
+
+-- Confirmação atômica: grava o voto e soma 1. Retorna false se esse IP já confirmou.
+create or replace function confirm_report(p_id bigint, p_ip text) returns boolean
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into votes (report_id, ip_hash) values (p_id, p_ip) on conflict do nothing;
+  if not found then return false; end if;
+  update reports set confirmations = confirmations + 1 where id = p_id;
+  return true;
+end $$;
+revoke execute on function confirm_report(bigint, text) from public, anon, authenticated;
