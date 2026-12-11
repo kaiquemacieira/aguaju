@@ -142,21 +142,31 @@ $('f-inicio').value = agora; $('f-inicio').max = agora;
 
 // Envia o registro para a API
 $('enviar').onclick = async () => {
-  $('m-erro').textContent = '';
-  if (!picked) return $('m-erro').textContent = 'Clique no mapa para marcar o local antes de registrar.';
+  const erro = $('m-erro'), btn = $('enviar');
+  erro.textContent = '';
+  if (!picked) return erro.textContent = 'Clique no mapa ou use sua localização para marcar o local antes de registrar.';
+  const inicio = new Date($('f-inicio').value);
+  if (isNaN(inicio.getTime())) return erro.textContent = 'Informe desde quando está sem água.';
   const body = {
     kind: aba, lat: picked.lat, lng: picked.lng, bairro: $('f-bairro').value.trim(),
-    started_at: new Date($('f-inicio').value).toISOString(),
+    started_at: inicio.toISOString(),
     reason: aba === 'corte' ? $('f-motivo').value : 'sem-agua', support: $('f-apoio').checked
   };
-  const res = await fetch('/api/reports', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-  const j = await res.json();
-  if (!res.ok) return $('m-erro').textContent = j.error;
-  if (pickMarker) map.removeLayer(pickMarker);
-  picked = null; $('ponto').classList.remove('ok');
-  $('ponto').innerHTML = 'Nenhum ponto marcado. <a href="#" id="geo">Usar minha localização</a>';
-  toast('Registrado. Avise seus vizinhos e registre também no canal oficial da Iguá.');
-  load();
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  try {
+    const res = await fetch('/api/reports', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(j?.error || 'Não foi possível registrar agora. Tente de novo em instantes.');
+    if (pickMarker) map.removeLayer(pickMarker);
+    picked = null; $('ponto').classList.remove('ok');
+    $('ponto').innerHTML = 'Nenhum ponto marcado. <a href="#" id="geo">Usar minha localização</a>';
+    toast('Registrado. Avise seus vizinhos e registre também no canal oficial da Iguá.');
+    load();
+  } catch (err) {
+    erro.textContent = err.message || 'Não foi possível registrar agora.';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Registrar ocorrência';
+  }
 };
 
 /* ---------- Banner com slides e mascote ---------- */
@@ -168,7 +178,9 @@ let atual = 0, timer;
 function vai(i) {
   atual = i;
   slides.forEach((s, k) => s.classList.toggle('on', k === i));
-  pts.forEach((p, k) => p.classList.toggle('on', k === i));
+  pts.forEach(p => p.classList.remove('on'));
+  void $('pontos').offsetWidth; // reinicia a animação da barrinha
+  pts[i].classList.add('on');
   const b = $('balao'); b.textContent = falas[i];
   b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; // reinicia o "pop"
 }

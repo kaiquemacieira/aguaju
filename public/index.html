@@ -43,6 +43,7 @@
 <!-- Banner principal: dois slides com o mascote Gota, trocando sozinhos -->
 <section class="hero">
   <div class="cont hero-grid">
+    <div class="banner-col">
     <div class="slides">
       <article class="slide on">
         <p class="etiqueta">Faltou água?</p>
@@ -56,7 +57,9 @@
         <p>Explicamos o motivo mais comum, como pedir a Tarifa Social e onde buscar ajuda, e você pode pedir apoio à instituição parceira.</p>
         <a class="btn claro" href="#registrar" data-aba="corte">Contar sobre o corte</a>
       </article>
-      <div class="pontos" id="pontos"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button></div>
+    </div>
+    <!-- Barrinhas: mostram qual banner está na tela; a barra enche até a troca -->
+    <div class="pontos" id="pontos"><button class="on" aria-label="Banner 1"><i></i></button><button aria-label="Banner 2"><i></i></button></div>
     </div>
 
     <!-- Mascote Gota em SVG (desenhado no código, sem imagem externa) -->
@@ -162,7 +165,7 @@
       <img src="img/unopar.png" alt="Unopar" class="unopar-img" onerror="this.style.display='none';document.getElementById('unopar-txt').hidden=false">
       <div id="unopar-txt" hidden><b class="unopar">UNOPAR</b></div>
       <p>Universidade Norte do Paraná<br>Sistemas de Informação, Projeto de Extensão I</p>
-      <p class="peq">Aluno: Kaique Luan Macieira Varjão<br>O ÁguAju não é um canal oficial da concessionária nem do governo.</p>
+      <p class="peq">Aluno: Kaique Luan Macieira Varjão</p>
     </div>
   </div>
   <div class="cont copy">ÁguAju, Aracaju, Sergipe, 2026</div>
