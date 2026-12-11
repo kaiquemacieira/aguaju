@@ -156,7 +156,7 @@ $('enviar').onclick = async () => {
   try {
     const res = await fetch('/api/reports', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     const j = await res.json().catch(() => null);
-    if (!res.ok) throw new Error(j?.error || 'Não foi possível registrar agora. Tente de novo em instantes.');
+    if (!res.ok) throw new Error((j?.error || 'Não foi possível registrar agora.') + (j?.detalhe ? ' | ' + j.detalhe : ''));
     if (pickMarker) map.removeLayer(pickMarker);
     picked = null; $('ponto').classList.remove('ok');
     $('ponto').innerHTML = 'Nenhum ponto marcado. <a href="#" id="geo">Usar minha localização</a>';

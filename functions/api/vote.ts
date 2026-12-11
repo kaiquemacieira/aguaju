@@ -11,14 +11,23 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       const res = await sb(env, `reports?id=eq.${id}&resolved_at=is.null`, {
         method: 'PATCH', body: JSON.stringify({ resolved_at: new Date().toISOString() })
       });
-      return res.ok ? json({ ok: true }) : json({ error: 'Não foi possível atualizar.' }, 502);
+      if (!res.ok) {
+        const errText = await res.text();
+        return json({ error: 'Não foi possível atualizar.', status: res.status, detalhe: errText }, 502);
+      }
+      return json({ ok: true });
     }
     // confirmação: a função confirm_report (no Supabase) grava o voto e soma 1 de forma atômica
     const res = await sb(env, 'rpc/confirm_report', {
       method: 'POST', body: JSON.stringify({ p_id: id, p_ip: await hashIp(request) })
     });
-    if (!res.ok) return json({ error: 'Registro não encontrado.' }, 404);
+    if (!res.ok) {
+      const errText = await res.text();
+      return json({ error: 'Registro não encontrado.', status: res.status, detalhe: errText }, 404);
+    }
     if ((await res.json()) !== true) return json({ error: 'Você já confirmou este registro.' }, 409);
     return json({ ok: true });
-  } catch { return json({ error: 'Não foi possível atualizar.' }, 502); }
+  } catch (e: any) {
+    return json({ error: 'Não foi possível atualizar.', detalhe: String(e?.message || e) }, 502);
+  }
 };

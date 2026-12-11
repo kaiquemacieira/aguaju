@@ -7,9 +7,14 @@ export const onRequestGet: PagesFunction<Env> = async ({ env }) => {
     const res = await sb(env,
       `reports?select=id,kind,reason,lat,lng,bairro,started_at,resolved_at,confirmations,support` +
       `&or=(resolved_at.is.null,resolved_at.gt.${desde})&order=started_at.desc&limit=500`);
-    if (!res.ok) return json({ error: 'Erro ao consultar o banco.' }, 502);
+    if (!res.ok) {
+      const errText = await res.text();
+      return json({ error: 'Erro ao consultar o banco.', status: res.status, detalhe: errText }, 502);
+    }
     return json(await res.json());
-  } catch { return json({ error: 'Erro ao consultar o banco.' }, 502); }
+  } catch (e: any) {
+    return json({ error: 'Erro ao consultar o banco.', detalhe: String(e?.message || e) }, 502);
+  }
 };
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
@@ -43,8 +48,19 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         support: !!b.support, ip_hash: ip
       })
     });
-    if (!res.ok) return json({ error: 'Não foi possível salvar no banco.' }, 502);
+
+    if (!res.ok) {
+      const errText = await res.text();
+      return json({
+        error: 'Não foi possível salvar no banco.',
+        status: res.status,
+        detalhe: errText
+      }, 502);
+    }
+
     const [novo] = await res.json() as { id: number }[];
     return json({ id: novo?.id }, 201);
-  } catch { return json({ error: 'Não foi possível salvar no banco.' }, 502); }
+  } catch (e: any) {
+    return json({ error: 'Não foi possível salvar no banco.', detalhe: String(e?.message || e) }, 502);
+  }
 };
