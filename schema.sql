@@ -12,9 +12,13 @@ create table if not exists reports (
   resolved_at timestamptz,
   confirmations integer not null default 1,
   support boolean not null default false,
-  ip_hash text
+  ip_hash text,
+  -- pending = aguardando admin | approved = verificado (aparece em vermelho) | rejected = recusado
+  status text not null default 'pending' check (status in ('pending','approved','rejected')),
+  reporter_email text
 );
 create index if not exists reports_ip_created_idx on reports (ip_hash, created_at);
+create index if not exists reports_status_idx on reports (status);
 
 create table if not exists votes (
   report_id bigint not null references reports(id) on delete cascade,
@@ -22,9 +26,22 @@ create table if not exists votes (
   primary key (report_id, ip_hash)
 );
 
+-- Usuários (login só com e-mail)
+create table if not exists users (
+  email text primary key,
+  is_admin boolean not null default false,
+  created_at timestamptz not null default now(),
+  last_login timestamptz
+);
+
+-- Admin fixo: o e-mail do responsável
+insert into users (email, is_admin) values ('kaaiqq@gmail.com', true)
+on conflict (email) do update set is_admin = true;
+
 -- Segurança: tabelas fechadas para o público. Só a chave secreta (usada nas Functions do Cloudflare) acessa.
 alter table reports enable row level security;
 alter table votes enable row level security;
+alter table users enable row level security;
 
 -- Confirmação atômica: grava o voto e soma 1. Retorna false se esse IP já confirmou.
 create or replace function confirm_report(p_id bigint, p_ip text) returns boolean
@@ -36,3 +53,7 @@ begin
   return true;
 end $$;
 revoke execute on function confirm_report(bigint, text) from public, anon, authenticated;
+
+-- Se a tabela reports já existia sem as colunas novas, rode também:
+-- alter table reports add column if not exists status text not null default 'pending';
+-- alter table reports add column if not exists reporter_email text;

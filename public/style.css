@@ -117,3 +117,44 @@ label.check{display:flex;gap:9px;font-weight:400}.check input{width:auto;margin-
   #map{height:420px}.util nav a:not(:first-child){display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}.pontos .on i{width:100%}}
+
+/* Login e chip do usuário */
+.nav-login{font-weight:700;color:var(--azul2)!important}
+.user-chip{display:inline-flex;align-items:center;gap:8px;margin-left:18px;font-size:.85rem;font-weight:600;color:var(--azul);background:#e8f1fb;padding:4px 10px;border-radius:20px}
+.user-chip button{border:0;background:transparent;color:var(--suave);cursor:pointer;font:inherit;font-size:.8rem;text-decoration:underline}
+.user-chip .admin-tag{background:#c62828;color:#fff;font-size:.7rem;padding:2px 6px;border-radius:8px;text-transform:uppercase;letter-spacing:.04em}
+
+/* Pin vermelho = falta de água aprovada/verificada */
+.pin.falta-ok{background:#c62828;box-shadow:0 0 0 0 rgba(198,40,40,.55);animation:pulso-vermelho 2s infinite}
+@keyframes pulso-vermelho{
+  0%{box-shadow:0 0 0 0 rgba(198,40,40,.55)}
+  70%{box-shadow:0 0 0 12px rgba(198,40,40,0)}
+  100%{box-shadow:0 0 0 0 rgba(198,40,40,0)}
+}
+
+/* Área vermelha (círculo no mapa) */
+.area-falta{fill:#c62828;fill-opacity:.22;stroke:#c62828;stroke-width:2;stroke-opacity:.85}
+
+/* Modal de login */
+.modal{position:fixed;inset:0;background:rgba(1,43,88,.55);z-index:100;display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-box{background:#fff;border-radius:12px;padding:28px 24px;max-width:400px;width:100%;position:relative;box-shadow:0 20px 40px rgba(0,0,0,.25);display:grid;gap:12px}
+.modal-box h3{color:var(--azul);margin:0}
+.modal-x{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.6rem;cursor:pointer;color:var(--suave);line-height:1}
+.dica-modal{font-size:.9rem;color:var(--suave);margin:0}
+.modal-box label{display:grid;gap:6px;font-weight:600;font-size:.9rem}
+.modal-box input{font:inherit;padding:11px 12px;border:1px solid var(--linha);border-radius:6px}
+
+/* Painel admin */
+.admin-lista{display:grid;gap:14px}
+.admin-card{display:grid;gap:8px;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:16px}
+.admin-card .meta{font-size:.9rem;color:var(--suave)}
+.admin-acoes{display:flex;gap:10px;flex-wrap:wrap}
+.admin-acoes .btn{width:auto;padding:10px 16px;font-size:.9rem}
+.btn.verde{background:#2e9e5b;color:#fff}
+.btn.vermelho{background:#c62828;color:#fff}
+.btn.cinza{background:#9aa8b6;color:#fff}
+
+@media(max-width:720px){
+  .user-chip{margin-left:0;margin-top:8px}
+}

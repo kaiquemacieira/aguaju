@@ -36,6 +36,8 @@
       <a href="#registrar">Registrar</a>
       <a href="#canais">Canais e direitos</a>
       <a href="#contato">Contato</a>
+      <a href="#" id="btn-login" class="nav-login">Entrar</a>
+      <span id="user-chip" class="user-chip" hidden></span>
     </nav>
   </div>
 </header>
@@ -161,9 +163,7 @@
       </form>
     </div>
     <div class="inst">
-      <!-- Para usar o símbolo oficial, salve o arquivo em public/img/unopar.png -->
-      <img src="img/unopar.png" alt="Unopar" class="unopar-img" onerror="this.style.display='none';document.getElementById('unopar-txt').hidden=false">
-      <div id="unopar-txt" hidden><b class="unopar">UNOPAR</b></div>
+      <img src="img/unopar.svg" alt="Unopar — Universidade Norte do Paraná" class="unopar-img" width="180" height="78">
       <p>Universidade Norte do Paraná<br>Sistemas de Informação, Projeto de Extensão I</p>
       <p class="peq">Aluno: Kaique Luan Macieira Varjão</p>
     </div>
@@ -171,7 +171,30 @@
   <div class="cont copy">ÁguAju, Aracaju, Sergipe, 2026</div>
 </footer>
 
+
+<!-- Modal de login (só e-mail) -->
+<div class="modal" id="modal-login" hidden>
+  <div class="modal-box">
+    <button class="modal-x" data-close="modal-login" aria-label="Fechar">×</button>
+    <h3>Entrar no ÁguAju</h3>
+    <p class="dica-modal">Informe seu e-mail para registrar ocorrências e acompanhar. O administrador usa o mesmo formulário.</p>
+    <label>E-mail<input id="login-email" type="email" placeholder="seu@email.com" required></label>
+    <p class="erro" id="login-erro"></p>
+    <button class="btn azul" id="login-enviar">Entrar</button>
+  </div>
+</div>
+
+<!-- Painel do administrador: aprovar pedidos de falta de água -->
+<section class="bloco cinza" id="admin" hidden>
+  <div class="cont">
+    <h2>Painel do administrador</h2>
+    <p class="nota">Somente você pode aceitar os pedidos. Quando aprovado, o local fica marcado em <b style="color:#c62828">vermelho</b> no mapa como registro verificado de falta de água.</p>
+    <div id="admin-lista" class="admin-lista"></div>
+  </div>
+</section>
+
 <div class="toast" id="toast"></div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="app.js"></script>
 </body>
