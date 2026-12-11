@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÁguAju | Faltou água em Aracaju?</title>
+<meta name="description" content="Mapa feito pelos moradores para registrar falta de água e cortes em Aracaju.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<main class="wrap">
+  <header class="topo rise">
+    <span class="logo">ÁguAju</span>
+    <span class="selo">projeto de extensão, Unopar</span>
+  </header>
+
+  <section class="hero">
+    <div class="rise d1">
+      <h1>Faltou água<br>aí também?</h1>
+      <p class="lead">Registre em dois toques. Se os vizinhos confirmarem, o problema deixa de ser só seu e vira dado que dá para cobrar.</p>
+    </div>
+    <div class="glass acoes rise d2">
+      <button class="btn agua" data-kind="falta"><b>Faltou água</b><small>a torneira secou ou a pressão sumiu</small></button>
+      <button class="btn corte" data-kind="corte"><b>Houve corte</b><small>a água foi cortada e quero entender por quê</small></button>
+    </div>
+  </section>
+
+  <section class="stats rise d3">
+    <div class="glass stat"><span id="s-ativas">0</span><label>casos em aberto</label></div>
+    <div class="glass stat"><span id="s-conf">0</span><label>confirmações dos vizinhos</label></div>
+    <div class="glass stat"><span id="s-media">0 h</span><label>tempo médio sem água</label></div>
+  </section>
+
+  <section class="glass mapa rise d4"><div id="map"></div></section>
+
+  <footer class="rodape rise d4">
+    Não pedimos nome nem endereço, e a localização é arredondada. O ÁguAju não é um canal oficial. Para registrar protocolo, use a mensagem pronta nos canais da concessionária e da AGRESE.
+  </footer>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="glass folha">
+    <button class="fechar" id="fechar" aria-label="Fechar">×</button>
+    <h2 id="m-titulo"></h2>
+    <p class="dica" id="m-dica"></p>
+    <div id="m-mapa-aviso" class="aviso"></div>
+    <label>Bairro (opcional)<input id="f-bairro" maxlength="60" placeholder="Ex.: Santa Maria"></label>
+    <label>Desde quando?<input id="f-inicio" type="datetime-local"></label>
+    <label id="l-motivo">Motivo do corte
+      <select id="f-motivo">
+        <option value="atraso">Conta em atraso</option>
+        <option value="manutencao">Manutenção ou obra</option>
+        <option value="racionamento">Racionamento</option>
+        <option value="nao-sei">Não sei o motivo</option>
+      </select>
+    </label>
+    <div id="info-corte" class="info"></div>
+    <label class="check" id="l-apoio"><input type="checkbox" id="f-apoio"> Quero que a instituição parceira saiba que minha família está sem água em casa</label>
+    <p class="erro" id="m-erro"></p>
+    <button class="btn enviar" id="enviar">Registrar</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
